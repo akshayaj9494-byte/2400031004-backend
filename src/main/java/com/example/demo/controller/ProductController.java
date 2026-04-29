@@ -16,28 +16,24 @@ public class ProductController {
     @Autowired
     ProductRepository repo;
 
-    // ✅ GET ALL PRODUCTS
     @GetMapping
     public List<Product> getProducts() {
         return repo.findAll();
     }
 
-    // ✅ ADD PRODUCT
     @PostMapping
     public Product addProduct(@RequestBody Product p) {
         return repo.save(p);
     }
 
-    // ✅ UPDATE PRODUCT
     @PutMapping("/{id}")
-    public Product updateProduct(@PathVariable int id, @RequestBody Product p) {
+    public Product updateProduct(@PathVariable Long id, @RequestBody Product p) {
         p.setId(id);
         return repo.save(p);
     }
 
-    // ✅ DELETE PRODUCT
     @DeleteMapping("/{id}")
-    public void deleteProduct(@PathVariable int id) {
+    public void deleteProduct(@PathVariable Long id) {
         repo.deleteById(id);
     }
 }
